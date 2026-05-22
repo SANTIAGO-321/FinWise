@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Crear Ahorro</h3>
+
+{% if error %}
+  <div class="alert alert-danger">{{ error }}</div>
+{% endif %}
+
+<form method="post" class="card p-3 shadow">
+
+  {% csrf_token %}
+
+  <input class="form-control mb-2" name="nombre" placeholder="Nombre">
+  <input class="form-control mb-2" name="tipo" placeholder="Tipo">
+  <input class="form-control mb-2" type="number" name="total" placeholder="Total">
+  <input class="form-control mb-2" type="number" name="objetivo" placeholder="Objetivo">
+  <input class="form-control mb-2" type="date" name="inicio">
+  <input class="form-control mb-2" type="date" name="fin">
+  <input class="form-control mb-3" name="frecuencia" placeholder="Frecuencia">
+
+  <button class="btn btn-success">Guardar</button>
+
+</form>
+<a href="{% url 'ahorros_html' %}" class="btn btn-secondary mt-2">Volver</a>
+{% endblock %}

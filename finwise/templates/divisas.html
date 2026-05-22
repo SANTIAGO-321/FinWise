@@ -1,0 +1,80 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-custom">
+
+  <h3 class="mb-4 fw-bold">💱 Convertidor de Divisas</h3>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+
+      <div class="card p-4 mb-4">
+        <form method="POST">
+          {% csrf_token %}
+
+          <div class="mb-3">
+            <label class="fw-semibold">Monto a convertir</label>
+            <input type="number" name="monto" step="0.01" min="0.01"
+                   value="{{ monto_ingresado }}"
+                   class="form-control form-control-lg"
+                   placeholder="Ej: 100000" required>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-6">
+              <label class="fw-semibold">De</label>
+              <select name="de" class="form-select">
+                {% for codigo, nombre in monedas %}
+                  <option value="{{ codigo }}" {% if codigo == moneda_origen %}selected{% endif %}>
+                    {{ nombre }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="fw-semibold">A</label>
+              <select name="a" class="form-select">
+                {% for codigo, nombre in monedas %}
+                  <option value="{{ codigo }}" {% if codigo == moneda_destino %}selected{% endif %}>
+                    {{ nombre }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          {% if error %}
+            <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <button type="submit" class="btn btn-primary-custom w-100 py-2 fw-bold">
+            🔄 Convertir
+          </button>
+        </form>
+      </div>
+
+      {% if resultado %}
+      <div class="card p-4 text-center"
+           style="background: linear-gradient(135deg, #1B4079, #4D7C8A); color: white;">
+        <p class="mb-1" style="font-size:1rem; opacity:0.85;">
+          {{ resultado.monto_original|floatformat:2 }} {{ resultado.moneda_origen }}
+          ({{ resultado.nombre_origen }})
+        </p>
+        <h2 class="display-5 fw-bold my-2">
+          {{ resultado.valor_convertido|floatformat:4 }} {{ resultado.moneda_destino }}
+        </h2>
+        <p style="opacity:0.75;">{{ resultado.nombre_destino }}</p>
+        <hr style="border-color:rgba(255,255,255,0.3);">
+        <small style="opacity:0.7;">
+          Tasa: 1 {{ resultado.moneda_origen }} = {{ resultado.tasa|floatformat:6 }} {{ resultado.moneda_destino }}
+        </small>
+        <small class="d-block mt-1" style="opacity:0.55;">
+          ℹ️ Tasas de referencia (pueden variar con el mercado)
+        </small>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

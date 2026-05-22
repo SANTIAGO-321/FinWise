@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Ingresar dinero</h3>
+
+<div class="card p-3 shadow">
+
+  <p><strong>Ahorro:</strong> {{ ahorro.nombre_ahorro }}</p>
+  <p><strong>Total actual:</strong> {{ ahorro.total_ahorro }}</p>
+
+  {% if error %}
+    <div class="alert alert-danger">{{ error }}</div>
+  {% endif %}
+
+  <form method="post">
+    {% csrf_token %}
+    <input class="form-control mb-3" type="number" name="monto" placeholder="Monto">
+    <button class="btn btn-primary">Ingresar</button>
+  </form>
+
+</div>
+
+<a href="{% url 'ahorros_html' %}" class="btn btn-secondary mt-2">Volver</a>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-custom">
+  <h3 class="mb-4 fw-bold">💸 Registrar Gasto</h3>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-5">
+
+      <div class="card p-3 mb-3"
+           style="background: linear-gradient(135deg, #1B4079, #4D7C8A); color:white;">
+        <h5 class="mb-1">{{ presupuesto.nombre }}</h5>
+        <small>{{ presupuesto.get_categoria_display }}</small>
+        <hr style="border-color:rgba(255,255,255,0.3);">
+        <div class="d-flex justify-content-between">
+          <span>Gastado: ${{ presupuesto.monto_gastado|floatformat:0 }}</span>
+          <span>Límite: ${{ presupuesto.monto_limite|floatformat:0 }}</span>
+        </div>
+        <div class="progress mt-2" style="height:8px;">
+          <div class="progress-bar bg-{{ presupuesto.estado }}"
+               style="width:{{ presupuesto.porcentaje_gastado|floatformat:0 }}%"></div>
+        </div>
+        <small class="mt-1 d-block" style="opacity:0.8;">
+          Disponible: ${{ presupuesto.disponible|floatformat:0 }}
+        </small>
+      </div>
+
+      <div class="card p-4">
+        <form method="POST">
+          {% csrf_token %}
+
+          {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="fw-semibold">Monto del gasto *</label>
+            <input type="number" name="monto" step="0.01" min="0.01"
+                   class="form-control form-control-lg"
+                   placeholder="Ej: 50000" required>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary-custom flex-fill">✅ Registrar</button>
+            <a href="/presupuesto/" class="btn btn-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}

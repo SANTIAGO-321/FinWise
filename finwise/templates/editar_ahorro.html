@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h3>Editar Ahorro</h3>
+
+<form method="post">
+  {% csrf_token %}
+
+  <input type="text" name="nombre" value="{{ ahorro.nombre_ahorro }}" class="form-control mb-2">
+
+  <input type="text" name="tipo" value="{{ ahorro.tipo_ahorro }}" class="form-control mb-2">
+
+  <input type="number" name="total" placeholder="Total" value="{{ ahorro.total_ahorro }}" class="form-control mb-2">
+
+  <input type="number" name="objetivo" placeholder="Objetivo" value="{{ ahorro.monto_objetivo }}" class="form-control mb-2">
+
+  <input type="date" name="inicio" value="{{ ahorro.fecha_inicio|date:'Y-m-d' }}" class="form-control mb-2">
+
+  <input type="date" name="fin" value="{{ ahorro.fecha_fin_ahorro|date:'Y-m-d' }}" class="form-control mb-2">
+
+  <input type="text" name="frecuencia" value="{{ ahorro.frecuencia }}" class="form-control mb-3">
+
+  <button type="submit" class="btn btn-primary">Guardar cambios</button>
+</form>
+
+<a href="{% url 'ahorros_html' %}" class="btn btn-secondary mt-2">Volver</a>
+{% endblock %}

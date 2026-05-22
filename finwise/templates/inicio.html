@@ -1,0 +1,128 @@
+{% extends 'base_public.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="hero">
+
+  <div class="container">
+    <div class="row align-items-center">
+
+      <!-- TEXTO -->
+      <div class="col-md-6">
+      <h1 class="fw-bold mb-3">
+          FinWise - Tu compañero financiero 
+        </h1>
+
+        <h1 class="fw-bold mb-3">
+          💰 Controla tus finanzas <br> de forma inteligente
+        </h1>
+
+        <p class="mb-4">
+          Gestiona tus ahorros, analiza tu progreso y alcanza tus metas financieras 
+          con una plataforma moderna y fácil de usar.
+        </p>
+
+        <!-- BOTONES -->
+        <div class="d-flex gap-3">
+
+          <a href="/usuarios/register/" class="btn btn-gradient">
+            🚀 Crear cuenta
+          </a>
+
+          <a href="/usuarios/login_html/" class="btn btn-outline-light">
+            🔐 Iniciar sesión
+          </a>
+
+        </div>
+
+      </div>
+
+      <!-- IMAGEN -->
+      <div class="col-md-6 text-center">
+        <img src="{% static 'imagenes/dinero.jpg' %}" 
+             class="img-fluid hero-img">
+      </div>
+
+    </div>
+  </div>
+
+</div>
+
+<!-- 🔥 SECCIÓN EXTRA -->
+<div class="container mt-5">
+
+  <div class="row text-center">
+
+    <div class="col-md-4">
+      <h5>📊 Visualiza tu progreso</h5>
+      <p class="text-muted">Monitorea cómo crecen tus ahorros en tiempo real</p>
+    </div>
+
+    <div class="col-md-4">
+      <h5>🎯 Define metas</h5>
+      <p class="text-muted">Establece objetivos financieros claros</p>
+    </div>
+
+    <div class="col-md-4">
+      <h5>🔒 Seguridad</h5>
+      <p class="text-muted">Tu información siempre protegida</p>
+    </div>
+
+  </div>
+
+</div>
+
+<!-- 🔥 SECCIÓN FUNCIONALIDADES -->
+<div class="container mt-5 mb-5">
+
+  <h2 class="text-center mb-5 fw-bold">
+    🚀 Todo lo que necesitas en un solo lugar
+  </h2>
+
+  <div class="row text-center">
+
+    <!-- 💰 Ahorros -->
+    <div class="col-md-3 mb-4">
+      <div class="feature-card">
+        <h4>💰 Ahorros</h4>
+        <p>Gestiona y controla tus ahorros fácilmente</p>
+      </div>
+    </div>
+
+    <!-- 📊 Inversiones -->
+    <div class="col-md-3 mb-4">
+      <div class="feature-card">
+        <h4>📈 Inversiones</h4>
+        <p>Simula crecimiento y analiza tendencias tipo trading</p>
+      </div>
+    </div>
+
+    <!-- 📉 Presupuestos -->
+    <div class="col-md-3 mb-4">
+      <div class="feature-card">
+        <h4>📋 Presupuestos</h4>
+        <p>Organiza tus ingresos y gastos mensuales</p>
+      </div>
+    </div>
+
+    <!-- 💱 Conversiones -->
+    <div class="col-md-3 mb-4">
+      <div class="feature-card">
+        <h4>💱 Divisas</h4>
+        <p>Convierte monedas en tiempo real fácilmente</p>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<div class="text-center mt-5">
+  <h3>💡 ¿Por qué usar FinWise?</h3>
+  <p class="text-muted">
+    Porque simplifica tu vida financiera en una sola plataforma.
+  </p>
+</div>
+
+{% endblock %}

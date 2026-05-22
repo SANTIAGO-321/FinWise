@@ -1,0 +1,72 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container container-custom">
+
+<h3 class="mb-4 fw-bold">💰 Mis Ahorros</h3>
+
+<a href="/ahorro/crear/" class="btn btn-primary-custom mb-4">
+   ➕ Crear ahorro
+</a>
+
+<div class="row">
+  {% for item in ahorros %}
+    <div class="col-md-4 col-sm-6 col-12">
+      <div class="card p-3 mb-4">
+
+        <h5>{{ item.ahorro.nombre_ahorro }}</h5>
+
+        <p class="text-muted mb-1">
+          Total: ${{ item.ahorro.total_ahorro|floatformat:0 }}
+        </p>
+
+        <p class="text-muted">
+          Objetivo: ${{ item.ahorro.monto_objetivo|floatformat:0 }}
+        </p>
+
+        <!-- 🔥 Barra progreso -->
+        <div class="progress mb-2">
+          <div class="progress-bar 
+            {% if item.porcentaje < 50 %}bg-danger
+            {% elif item.porcentaje < 80 %}bg-warning
+            {% else %}bg-success
+            {% endif %}"
+            role="progressbar"
+            style="width: {{ item.porcentaje }}%">
+          </div>
+        </div>
+
+        <small class="text-muted mb-3 d-block">
+          {{ item.porcentaje|floatformat:0 }}%
+        </small>
+
+        <div class="d-flex justify-content-between">
+
+          <!-- 💰 INGRESAR -->
+          <a href="{% url 'ingresar_dinero' item.ahorro.id %}"
+             class="btn btn-primary-custom btn-sm">
+             💰
+          </a>
+
+          <!-- ✏️ EDITAR -->
+          <a href="{% url 'editar_ahorro' item.ahorro.id %}"
+             class="btn btn-warning btn-sm">
+             ✏️
+          </a>
+
+          <!-- 🗑️ ELIMINAR -->
+          <a href="{% url 'eliminar_ahorro' item.ahorro.id %}"
+             class="btn btn-danger btn-sm"
+             onclick="return confirm('¿Eliminar este ahorro?')">
+             🗑️
+          </a>
+
+        </div>
+
+      </div>
+    </div>
+  {% endfor %}
+</div>
+
+</div>
+{% endblock %}

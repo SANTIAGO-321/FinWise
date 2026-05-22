@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="container-custom">
+  <h3 class="mb-4 fw-bold">➕ Nuevo Presupuesto</h3>
+
+  <div class="row justify-content-center">
+    <div class="col-lg-7">
+      <div class="card p-4">
+        <form method="POST">
+          {% csrf_token %}
+
+          {% if error %}
+          <div class="alert alert-danger">{{ error }}</div>
+          {% endif %}
+
+          <div class="mb-3">
+            <label class="fw-semibold">Nombre del presupuesto *</label>
+            <input type="text" name="nombre" class="form-control"
+                   placeholder="Ej: Gastos de alimentación mayo" required>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-6">
+              <label class="fw-semibold">Categoría</label>
+              <select name="categoria" class="form-select">
+                {% for valor, etiqueta in categorias %}
+                  <option value="{{ valor }}">{{ etiqueta }}</option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-6">
+              <label class="fw-semibold">Período</label>
+              <select name="periodo" class="form-select">
+                {% for valor, etiqueta in periodos %}
+                  <option value="{{ valor }}">{{ etiqueta }}</option>
+                {% endfor %}
+              </select>
+            </div>
+          </div>
+
+          <div class="mb-3">
+            <label class="fw-semibold">Monto límite *</label>
+            <input type="number" name="monto_limite" step="0.01" min="1"
+                   class="form-control" placeholder="Ej: 500000" required>
+          </div>
+
+          <div class="row mb-3">
+            <div class="col-6">
+              <label class="fw-semibold">Fecha inicio *</label>
+              <input type="date" name="fecha_inicio" class="form-control" required>
+            </div>
+            <div class="col-6">
+              <label class="fw-semibold">Fecha fin *</label>
+              <input type="date" name="fecha_fin" class="form-control" required>
+            </div>
+          </div>
+
+          <div class="mb-4">
+            <label class="fw-semibold">Descripción (opcional)</label>
+            <textarea name="descripcion" class="form-control" rows="2"
+                      placeholder="Notas adicionales..."></textarea>
+          </div>
+
+          <div class="d-flex gap-2">
+            <button type="submit" class="btn btn-primary-custom flex-fill">
+              💾 Guardar presupuesto
+            </button>
+            <a href="/presupuesto/" class="btn btn-secondary">Cancelar</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
